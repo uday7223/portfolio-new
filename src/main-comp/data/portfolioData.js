@@ -26,11 +26,11 @@ export const socialMediaLinks = [
     url: "mailto:uday.devnur223@gmail.com",
     icon: "fa-solid fa-envelope",
   },
-  {
-    name: "Upwork",
-    url: "https://www.upwork.com/freelancers/~019b9d4e75bb0703b3",
-    icon: "fa-brands fa-square-upwork",
-  },
+  // {
+  //   name: "Upwork",
+  //   url: "https://www.upwork.com/freelancers/~019b9d4e75bb0703b3",
+  //   icon: "fa-brands fa-square-upwork",
+  // },
   {
     name: "Instagram",
     url: "https://www.instagram.com/omfg_its_uday/",

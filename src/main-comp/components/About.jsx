@@ -16,21 +16,21 @@ const About = () => {
   return (
     <section
       id="about"
-      className="flex flex-col items-center bg-background py-12 pb-16 relative w-[92%] md:w-[82%] lg:w-[80%] mx-auto rounded-[16px] my-12 shadow-xl dark:shadow-none border border-border scroll-mt-24"
+      className="w-full flex flex-col items-center bg-background text-foreground py-20 px-5 scroll-mt-24"
       data-aos="fade-up"
     >
-      <div className="w-full text-center mb-8 px-4">
+      <div className="w-full text-center mb-12 max-w-[800px] mx-auto">
         <h2 className="text-[32px] md:text-[40px] font-bold tracking-[2px] mb-4 text-foreground">
           ABOUT ME
         </h2>
-        <p className="text-[17px] md:text-[20px] font-medium leading-[1.6] max-w-[800px] mx-auto text-muted-foreground">
+        <p className="text-[17px] md:text-[20px] font-medium leading-[1.6] text-muted-foreground">
           Here you will find more information about my background, engineering
           focus, technical skills, and education.
         </p>
       </div>
 
       <div
-        className="flex flex-col lg:flex-row justify-between gap-8 w-[92%] mx-auto"
+        className="flex flex-col lg:flex-row justify-between gap-8 w-[92%] md:w-[85%] max-w-[1150px] mx-auto"
         data-aos="fade-up"
       >
         <div

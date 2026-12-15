@@ -16,9 +16,9 @@ const Portfolio = () => {
 
   return (
     <ThemeProvider>
-      <div className="flex flex-col relative dark:bg-hero-bg-dark">
+      <div className="flex flex-col relative bg-background">
         <div
-          className="min-h-screen pt-[70px] flex flex-col items-center justify-center dark:bg-hero-bg-dark relative overflow-hidden"
+          className="w-full min-h-screen pt-[70px] flex flex-col items-center justify-center dark:bg-hero-bg-dark relative overflow-hidden"
           data-aos="fade-up"
         >
           <Header />

@@ -40,7 +40,7 @@ const Footer = () => {
         <div className="w-full md:w-1/2 flex flex-col items-center md:items-start text-center md:text-left">
           <div className="md:max-w-[80%]">
             <h3 className="text-[24px] font-bold tracking-[2px] mb-4">UDAY KUMAR N</h3>
-            <p className="text-[1rem] leading-loose text-gray-300">
+            <p className="text-[1rem] leading-loose text-muted-foreground">
               A Frontend focused Web Developer building the Frontend of
               Websites and Web Applications that leads to the success of the
               overall product.

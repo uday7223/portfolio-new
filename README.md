@@ -1,25 +1,25 @@
 # Uday Kumar N - Portfolio Website
 
-A modern, responsive portfolio website built with React, showcasing web development projects and skills.
+A modern, responsive portfolio website built with React, Vite, and Tailwind CSS v4, showcasing web development projects and skills with light/dark theme support.
 
 ## 🚀 Features
 
-- **Responsive Design**: Mobile-first approach with comprehensive breakpoints
-- **Modern Tech Stack**: Built with React 19, Vite, and SCSS
-- **Smooth Animations**: AOS (Animate On Scroll) integration
-- **Contact Form**: Functional EmailJS integration
-- **Component-Based Architecture**: Modular, maintainable code structure
+- **Responsive Design**: Mobile-first layout built with Tailwind CSS utilities
+- **Light & Dark Mode**: Persistent theme switching via `ThemeContext` (`localStorage` + `.dark` class)
+- **Modern Tech Stack**: Built with React 19, Vite 6, and Tailwind CSS v4
+- **Smooth Animations**: Framer Motion (`SplitText`) and AOS (Animate On Scroll) integration
+- **Contact Form**: Functional EmailJS integration with HTML5 form validation
+- **Component-Based Architecture**: Modular, maintainable component structure
 - **Accessibility**: ARIA labels, semantic HTML, and keyboard navigation
-- **Performance Optimized**: Lazy loading, optimized images, and efficient rendering
 
 ## 🛠️ Tech Stack
 
-- **Frontend**: React 19, Vite
-- **Styling**: SCSS, Bootstrap 5
-- **Animations**: AOS (Animate On Scroll)
-- **Contact**: EmailJS
-- **Build Tool**: Vite
-- **Package Manager**: npm
+- **Frontend**: React 19, React Router 7
+- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`), `tailwindcss-animate`
+- **Animations**: Framer Motion, AOS (Animate On Scroll)
+- **Icons**: Font Awesome 6, Lucide React
+- **Contact**: EmailJS (`emailjs-com`)
+- **Build Tool**: Vite 6
 
 ## 📦 Installation
 
@@ -35,15 +35,13 @@ A modern, responsive portfolio website built with React, showcasing web developm
    ```
 
 3. **Set up environment variables**
-   
-   Create a `.env.local` file in the root directory:
+
+   Create a `.env.local` file in the root directory (see `env.example`):
    ```env
    VITE_EMAILJS_SERVICE_ID=your_service_id_here
    VITE_EMAILJS_TEMPLATE_ID=your_template_id_here
    VITE_EMAILJS_PUBLIC_KEY=your_public_key_here
    ```
-   
-   **Note**: Replace the placeholder values with your actual EmailJS credentials.
 
 4. **Run the development server**
    ```bash
@@ -59,19 +57,27 @@ A modern, responsive portfolio website built with React, showcasing web developm
 
 ```
 src/
+├── components/
+│   └── react-bits/
+│       └── SplitText.jsx       # Animated hero heading
+├── lib/
+│   └── utils.js                # Classname merge helper
 ├── main-comp/
-│   ├── components/          # Reusable components
-│   │   ├── Header.jsx      # Navigation and social links
-│   │   ├── Hero.jsx        # Main hero section
-│   │   ├── About.jsx       # About and skills section
-│   │   ├── Projects.jsx    # Projects showcase
-│   │   ├── Contact.jsx     # Contact form
-│   │   └── Footer.jsx      # Footer with social links
-│   ├── Portfolio.jsx       # Main component (orchestrator)
-│   ├── styles.scss         # Main styles
-│   └── mediaQueries.scss   # Responsive breakpoints
-├── assets/                 # Images and static files
-└── App.jsx                 # Root component
+│   ├── components/             # Page section components
+│   │   ├── Header.jsx          # Navigation, mobile menu, and social sidebar
+│   │   ├── ThemeToggle.jsx     # Light/dark mode toggle button
+│   │   ├── Hero.jsx            # Main hero section
+│   │   ├── About.jsx           # About and skills section
+│   │   ├── Projects.jsx        # Projects showcase
+│   │   ├── Contact.jsx         # Contact form (EmailJS)
+│   │   └── Footer.jsx          # Footer with social links
+│   ├── context/
+│   │   └── ThemeContext.jsx    # Theme state provider
+│   └── Portfolio.jsx           # Main portfolio page
+├── assets/                     # Images and static assets
+├── index.css                   # Tailwind v4 entry & theme variables
+├── App.jsx                     # Root router component
+└── main.jsx                    # Application entry point
 ```
 
 ## 🎨 Customization
@@ -93,81 +99,25 @@ const projects = [
 ];
 ```
 
-### Modifying Styles
+### Modifying Styles & Theme
 
-- Main styles: `src/main-comp/styles.scss`
-- Responsive styles: `src/main-comp/mediaQueries.scss`
-- Component-specific styles can be added to the respective component files
+- Theme variables, dark mode variant (`@custom-variant dark`), and custom `@theme inline` tokens are in `src/index.css`.
+- Component styling uses Tailwind CSS v4 utility classes directly in JSX.
 
 ### Updating Contact Form
 
-1. Set up EmailJS account and get your credentials
-2. Update the `.env.local` file with your credentials
-3. Customize the form fields in `Contact.jsx`
+1. Set up an EmailJS account and get your service ID, template ID, and public key.
+2. Add them to `.env.local`.
+3. Customize the form fields in `src/main-comp/components/Contact.jsx`.
 
 ## 🌐 Deployment
 
-### Vercel (Recommended)
-1. Connect your GitHub repository to Vercel
-2. Set environment variables in Vercel dashboard
-3. Deploy automatically on push
-
-### Netlify
-1. Build the project: `npm run build`
-2. Upload the `dist` folder to Netlify
-3. Set environment variables in Netlify dashboard
-
-### Other Platforms
-The project builds to a standard `dist` folder that can be deployed to any static hosting service.
-
-## 🔒 Security
-
-- **Environment Variables**: API keys are stored in `.env.local` (not committed to git)
-- **Input Validation**: Form inputs are validated and sanitized
-- **Secure Links**: External links use `rel="noopener noreferrer"`
-
-## ♿ Accessibility
-
-- **ARIA Labels**: Proper labeling for screen readers
-- **Semantic HTML**: Meaningful HTML structure
-- **Keyboard Navigation**: All interactive elements are keyboard accessible
-- **Alt Text**: Descriptive alt text for images
-- **Color Contrast**: WCAG compliant color combinations
-
-## 📱 Responsive Design
-
-The website is fully responsive with breakpoints for:
-- Mobile (≤415px)
-- Small tablets (416px - 450px)
-- Medium tablets (451px - 567px)
-- Large tablets (568px - 767px)
-- Desktop (≥768px)
-
-## 🚀 Performance
-
-- **Lazy Loading**: Images load only when needed
-- **Optimized Builds**: Vite for fast development and optimized production builds
-- **Efficient Rendering**: React 19 optimizations
-- **Minified Assets**: Production builds are optimized and minified
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+### Vercel / Netlify
+1. Connect your repository or build with `npm run build` (outputs to `dist/`).
+2. Set the `VITE_EMAILJS_*` environment variables in your hosting dashboard.
 
 ## 📞 Contact
 
 - **LinkedIn**: [Uday Kumar N](https://www.linkedin.com/in/udaykumar-n-83907a230/)
 - **GitHub**: [uday7223](https://github.com/uday7223)
 - **Email**: Use the contact form on the website
-
----
-
-Built with ❤️ by Uday Kumar N 

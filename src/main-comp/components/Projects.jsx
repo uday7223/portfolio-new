@@ -1,6 +1,5 @@
 import React from "react";
 import kandalaProject from "../../assets/kandalaJews.png";
-import RoyaleKitchenProject from "../../assets/royaleKitchen.png";
 import geminiClone from "../../assets/geminiClone.png";
 import zeteobit from "../../assets/zeteobit.png";
 import stocksPortfolio from "../../assets/stocksPortfolio.png";

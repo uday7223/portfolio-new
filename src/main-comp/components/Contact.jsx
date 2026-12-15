@@ -17,21 +17,12 @@ const Contact = () => {
     setSubmitStatus(null);
 
     try {
-      // Debug: Log environment variables
-      console.log('EmailJS Config:', {
-        serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      });
-
       const result = await emailjs.sendForm(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         form.current,
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY
       );
-
-      console.log('EmailJS Result:', result);
 
       if (result.status === 200) {
         setSubmitStatus('success');
@@ -81,7 +72,6 @@ const Contact = () => {
         ref={form}
         onSubmit={sendEmail}
         data-aos="zoom-in"
-        noValidate
       >
         <div className="mb-[25px] relative">
           <input
@@ -123,7 +113,6 @@ const Contact = () => {
           <textarea
             name="message"
             placeholder="Tell me about your project or how I can help you..."
-            maxLength={150}
             required
             rows="4"
             aria-label="Your message"

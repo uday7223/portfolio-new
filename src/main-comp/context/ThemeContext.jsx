@@ -18,7 +18,6 @@ export const ThemeProvider = ({ children }) => {
   });
 
   useEffect(() => {
-    console.log('Theme changed:', isDarkMode ? 'dark' : 'light');
     // Save theme preference to localStorage
     localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
     
@@ -31,7 +30,6 @@ export const ThemeProvider = ({ children }) => {
   }, [isDarkMode]);
 
   const toggleTheme = () => {
-    console.log('Toggling theme from', isDarkMode);
     setIsDarkMode(prev => !prev);
   };
 

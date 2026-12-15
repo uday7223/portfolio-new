@@ -7,7 +7,6 @@ const Header = () => {
 
   const toggleMenu = () => {
     setIsResponsive((prev) => !prev);
-    console.log('Menu toggled:', !isResponsive); // Debug log
   };
 
   const socialMediaLinks = [
@@ -82,7 +81,7 @@ const Header = () => {
           {/* Mobile Menu Button (Hamburger) - Visible only on small screens */}
           <div className="md:hidden flex items-center">
             <button
-              className="bg-transparent border-none text-white text-[18px] p-2 cursor-pointer w-[40px] h-[40px] flex items-center justify-center"
+              className="bg-transparent border-none text-foreground text-[18px] p-2 cursor-pointer w-[40px] h-[40px] flex items-center justify-center"
               onClick={toggleMenu}
               aria-label="Toggle navigation menu"
               aria-expanded={isResponsive}

@@ -71,23 +71,22 @@ const Header = () => {
         </div>
       </header>
 
-      {/* Social Media Sidebar - Hidden on mobile */}
-      <div className="hidden md:block fixed top-[32%] left-0 bg-background/95 backdrop-blur-sm border border-border shadow-lg p-2 rounded-r-[10px] z-[900]">
+      {/* Connect Dock - Hidden on mobile */}
+      <div className="hidden md:flex flex-col gap-1 fixed top-[40%] left-0 bg-card/90 backdrop-blur-md border border-l-0 border-border shadow-md p-1.5 rounded-r-2xl z-[900]">
         {socialMediaLinks.map((link) => {
           const isExternal = link.url.startsWith("http");
           return (
-            <div key={link.name} className="p-3 cursor-pointer">
-              <a
-                href={link.url}
-                target={isExternal ? "_blank" : undefined}
-                rel={isExternal ? "noopener noreferrer" : undefined}
-                aria-label={`Visit ${link.name}`}
-                title={link.name}
-                className="block text-xl hover:scale-110 transition-transform duration-200"
-              >
-                <i className={link.icon} style={{ color: "var(--foreground)" }} aria-hidden="true"></i>
-              </a>
-            </div>
+            <a
+              key={link.name}
+              href={link.url}
+              target={isExternal ? "_blank" : undefined}
+              rel={isExternal ? "noopener noreferrer" : undefined}
+              aria-label={`Connect via ${link.name}`}
+              title={link.name}
+              className="w-10 h-10 flex items-center justify-center rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-200 text-lg no-underline"
+            >
+              <i className={link.icon} aria-hidden="true"></i>
+            </a>
           );
         })}
       </div>

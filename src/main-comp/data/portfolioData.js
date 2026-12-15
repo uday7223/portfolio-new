@@ -31,16 +31,16 @@ export const socialMediaLinks = [
   //   url: "https://www.upwork.com/freelancers/~019b9d4e75bb0703b3",
   //   icon: "fa-brands fa-square-upwork",
   // },
-  {
-    name: "Instagram",
-    url: "https://www.instagram.com/omfg_its_uday/",
-    icon: "fa-brands fa-square-instagram",
-  },
-  {
-    name: "YouTube",
-    url: "https://www.youtube.com/channel/UCOwD3tDeafAGYw3dT8imHIg",
-    icon: "fa-brands fa-youtube fa-xs",
-  },
+  // {
+  //   name: "Instagram",
+  //   url: "https://www.instagram.com/omfg_its_uday/",
+  //   icon: "fa-brands fa-square-instagram",
+  // },
+  // {
+  //   name: "YouTube",
+  //   url: "https://www.youtube.com/channel/UCOwD3tDeafAGYw3dT8imHIg",
+  //   icon: "fa-brands fa-youtube fa-xs",
+  // },
 ];
 
 export const skillCategories = [
